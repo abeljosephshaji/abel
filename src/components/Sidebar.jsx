@@ -32,8 +32,8 @@ export function Sidebar({
                     <SparkIcon />
                 </div>
                 <div>
-                    <p className="sidebar-brand-kicker">abel joseph shaji</p>
-                    <h2>abel joseph shaji</h2>
+                    <p className="sidebar-brand-kicker">web page builder</p>
+                    <h2>web page builder</h2>
                 </div>
             </div>
 
