@@ -32,7 +32,7 @@ export function Builder({
         <main className="builder-canvas">
             <div className="builder-hero">
                 <div>
-                    <p className="builder-eyebrow">MyStree Soul Editor</p>
+                    <p className="builder-eyebrow">abel joseph shaji</p>
                     <h1>Compose rich stories with premium drag-and-drop blocks.</h1>
                     <p>
                         Drop structured blocks into the canvas, refine them inline, and keep the

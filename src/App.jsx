@@ -28,7 +28,7 @@ import {
 } from './utils/blockFactory';
 import './index.css';
 
-const LOCAL_STORAGE_KEY = 'mystree-soul-rich-editor-data';
+const LOCAL_STORAGE_KEY = 'abel-joseph-shaji-rich-editor-data';
 
 function App() {
     const [initialData, setInitialData] = useLocalStorage(LOCAL_STORAGE_KEY, getDefaultDocument());
@@ -191,7 +191,7 @@ function App() {
     }
 
     function handleExport() {
-        exportJSON(blocks, 'mystree-soul-editor.json');
+        exportJSON(blocks, 'abel-joseph-shaji-editor.json');
     }
 
     async function handleImport(file) {
