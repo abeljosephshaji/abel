@@ -1,170 +1,154 @@
 import React from 'react';
+import { getBlockLabel } from '../utils/blockFactory';
+import { DuplicateIcon, SparkIcon, TrashIcon } from './editor/icons';
 
-export function SettingsPanel({ selectedBlock, onUpdateBlock, onDeleteBlock }) {
-    if (!selectedBlock) {
-        return (
-            <aside className="settings-panel">
-                <h2>Settings</h2>
-                <div className="empty-settings">
-                    Select a block to edit its properties
-                </div>
-            </aside>
-        );
-    }
-
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        onUpdateBlock(selectedBlock.id, { [name]: value });
-    };
-
-    const renderBlockSettings = () => {
-        switch (selectedBlock.type) {
-            case 'text':
-                return (
-                    <>
-                        <div className="setting-group">
-                            <label>Alignment</label>
-                            <select name="align" value={selectedBlock.align || 'left'} onChange={handleChange}>
-                                <option value="left">Left</option>
-                                <option value="center">Center</option>
-                                <option value="right">Right</option>
-                                <option value="justify">Justify</option>
-                            </select>
-                        </div>
-                        <div className="setting-group">
-                            <label>Font Size</label>
-                            <select name="fontSize" value={selectedBlock.fontSize || '16px'} onChange={handleChange}>
-                                <option value="12px">Small (12px)</option>
-                                <option value="16px">Normal (16px)</option>
-                                <option value="20px">Large (20px)</option>
-                                <option value="24px">Heading 3 (24px)</option>
-                                <option value="32px">Heading 2 (32px)</option>
-                                <option value="40px">Heading 1 (40px)</option>
-                            </select>
-                        </div>
-                    </>
-                );
-
-            case 'image':
-                return (
-                    <>
-                        <div className="setting-group">
-                            <label>Image URL</label>
-                            <input
-                                type="text"
-                                name="url"
-                                value={selectedBlock.url || ''}
-                                onChange={handleChange}
-                                placeholder="https://example.com/image.jpg"
-                            />
-                        </div>
-                        <div className="setting-group">
-                            <label>Width</label>
-                            <select name="width" value={selectedBlock.width || '100%'} onChange={handleChange}>
-                                <option value="25%">25%</option>
-                                <option value="50%">50%</option>
-                                <option value="75%">75%</option>
-                                <option value="100%">100%</option>
-                            </select>
-                        </div>
-                        <div className="setting-group">
-                            <label>Alignment</label>
-                            <select name="align" value={selectedBlock.align || 'center'} onChange={handleChange}>
-                                <option value="flex-start">Left</option>
-                                <option value="center">Center</option>
-                                <option value="flex-end">Right</option>
-                            </select>
-                        </div>
-                    </>
-                );
-
-            case 'button':
-                return (
-                    <>
-                        <div className="setting-group">
-                            <label>Label</label>
-                            <input
-                                type="text"
-                                name="label"
-                                value={selectedBlock.label || ''}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="setting-group">
-                            <label>URL (Link)</label>
-                            <input
-                                type="text"
-                                name="url"
-                                value={selectedBlock.url || ''}
-                                onChange={handleChange}
-                                placeholder="https://"
-                            />
-                        </div>
-                        <div className="setting-group">
-                            <label>Color</label>
-                            <input
-                                type="color"
-                                name="color"
-                                value={selectedBlock.color || '#3b82f6'}
-                                onChange={handleChange}
-                                style={{ height: '40px', padding: '0.2rem' }}
-                            />
-                        </div>
-                        <div className="setting-group">
-                            <label>Alignment</label>
-                            <select name="align" value={selectedBlock.align || 'center'} onChange={handleChange}>
-                                <option value="flex-start">Left</option>
-                                <option value="center">Center</option>
-                                <option value="flex-end">Right</option>
-                            </select>
-                        </div>
-                    </>
-                );
-
-            case 'divider':
-                return (
-                    <div className="empty-settings">
-                        No settings for divider block
-                    </div>
-                );
-
-            case 'column':
-                return (
-                    <>
-                        <div className="setting-group">
-                            <label>Column Proportion</label>
-                            <select
-                                name="proportion"
-                                value={selectedBlock.proportion || '1fr 1fr'}
-                                onChange={handleChange}
-                            >
-                                <option value="1fr 1fr">50% / 50%</option>
-                                <option value="1fr 2fr">33% / 67%</option>
-                                <option value="2fr 1fr">67% / 33%</option>
-                                <option value="1fr 3fr">25% / 75%</option>
-                                <option value="3fr 1fr">75% / 25%</option>
-                            </select>
-                        </div>
-                    </>
-                );
-
-            default:
-                return null;
-        }
-    };
-
+export function SettingsPanel({
+    selectedBlock,
+    onUpdateBlock,
+    onDeleteBlock,
+    onDuplicateBlock,
+    onRequestEditMedia,
+    documentStats,
+}) {
     return (
         <aside className="settings-panel">
-            <h2>Settings ({selectedBlock.type})</h2>
+            <div className="settings-panel-header">
+                <p className="settings-panel-kicker">Inspector</p>
+                <h2>{selectedBlock ? `${getBlockLabel(selectedBlock.type)} block` : 'Nothing selected'}</h2>
+                <span>
+                    {selectedBlock
+                        ? 'Tune the selected block without leaving the canvas.'
+                        : 'Select a block to adjust its settings and content behavior.'}
+                </span>
+            </div>
 
-            {renderBlockSettings()}
+            {selectedBlock ? (
+                <>
+                    <div className="inspector-card">
+                        <div className="inspector-card-title">
+                            <strong>Block settings</strong>
+                            <span>ID {selectedBlock.id.slice(0, 8)}</span>
+                        </div>
 
-            <button
-                className="delete-btn"
-                onClick={() => onDeleteBlock(selectedBlock.id)}
-            >
-                Delete Block
-            </button>
+                        {selectedBlock.type === 'heading' && (
+                            <label className="setting-group">
+                                <span>Heading level</span>
+                                <select
+                                    value={selectedBlock.level}
+                                    onChange={(event) =>
+                                        onUpdateBlock(selectedBlock.id, {
+                                            level: Number(event.target.value),
+                                        })
+                                    }
+                                >
+                                    <option value={1}>Display headline</option>
+                                    <option value={2}>Section title</option>
+                                    <option value={3}>Support heading</option>
+                                </select>
+                            </label>
+                        )}
+
+                        {selectedBlock.type === 'list' && (
+                            <div className="setting-group">
+                                <span>List style</span>
+                                <div className="segmented-control">
+                                    <button
+                                        type="button"
+                                        className={!selectedBlock.ordered ? 'is-active' : ''}
+                                        onClick={() => onUpdateBlock(selectedBlock.id, { ordered: false })}
+                                    >
+                                        Bulleted
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className={selectedBlock.ordered ? 'is-active' : ''}
+                                        onClick={() => onUpdateBlock(selectedBlock.id, { ordered: true })}
+                                    >
+                                        Numbered
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                        {(selectedBlock.type === 'image' || selectedBlock.type === 'video') && (
+                            <>
+                                <label className="setting-group">
+                                    <span>Source URL</span>
+                                    <input
+                                        type="url"
+                                        value={selectedBlock.url || ''}
+                                        readOnly
+                                    />
+                                </label>
+
+                                <button
+                                    type="button"
+                                    className="primary-btn full-width"
+                                    onClick={() => onRequestEditMedia(selectedBlock)}
+                                >
+                                    <SparkIcon />
+                                    Update media URL
+                                </button>
+                            </>
+                        )}
+                    </div>
+
+                    <div className="inspector-card">
+                        <div className="inspector-card-title">
+                            <strong>Quick actions</strong>
+                            <span>Move faster</span>
+                        </div>
+
+                        <button
+                            type="button"
+                            className="secondary-btn full-width"
+                            onClick={() => onDuplicateBlock(selectedBlock.id)}
+                        >
+                            <DuplicateIcon />
+                            Duplicate block
+                        </button>
+
+                        <button
+                            type="button"
+                            className="secondary-btn danger full-width"
+                            onClick={() => onDeleteBlock(selectedBlock.id)}
+                        >
+                            <TrashIcon />
+                            Remove block
+                        </button>
+                    </div>
+                </>
+            ) : (
+                <div className="empty-settings">
+                    <div className="empty-settings-glow" />
+                    <strong>Select a block to unlock contextual controls.</strong>
+                    <span>The inspector adapts to heading, list, image, and video block types.</span>
+                </div>
+            )}
+
+            <div className="inspector-card">
+                <div className="inspector-card-title">
+                    <strong>Document summary</strong>
+                    <span>Live composition stats</span>
+                </div>
+
+                <div className="summary-list">
+                    <SummaryItem label="Total blocks" value={documentStats.total} />
+                    <SummaryItem label="Headings" value={documentStats.headings} />
+                    <SummaryItem label="Lists" value={documentStats.lists} />
+                    <SummaryItem label="Images" value={documentStats.images} />
+                    <SummaryItem label="Videos" value={documentStats.videos} />
+                </div>
+            </div>
         </aside>
+    );
+}
+
+function SummaryItem({ label, value }) {
+    return (
+        <div className="summary-item">
+            <span>{label}</span>
+            <strong>{value}</strong>
+        </div>
     );
 }

@@ -1,5 +1,5 @@
 {
-  "name": "advanced-page-builder",
+  "name": "mystree-soul-editor",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -19,6 +19,10 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
+    "@tiptap/extension-placeholder": "^3.20.1",
+    "@tiptap/pm": "^3.20.1",
+    "@tiptap/react": "^3.20.1",
+    "@tiptap/starter-kit": "^3.20.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "uuid": "^13.0.0"
