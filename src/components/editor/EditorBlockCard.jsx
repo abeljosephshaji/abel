@@ -4,7 +4,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { getBlockLabel } from '../../utils/blockFactory';
 import { MediaBlock } from './blocks/MediaBlock';
 import { RichTextBlockEditor } from './blocks/RichTextBlockEditor';
-import { DragDotsIcon, DuplicateIcon, PlusIcon, TrashIcon } from './icons';
+import { DragDotsIcon, TrashIcon } from './icons';
 
 export function EditorBlockCard({
     block,
@@ -13,8 +13,6 @@ export function EditorBlockCard({
     onSelect,
     onUpdateBlock,
     onDeleteBlock,
-    onDuplicateBlock,
-    onInsertAfter,
     onRequestEditMedia,
 }) {
     const {
@@ -64,41 +62,17 @@ export function EditorBlockCard({
                     <span className="editor-block-tag">{getBlockLabel(block.type)}</span>
                 </div>
 
-                <div className="editor-block-actions">
-                    <button
-                        type="button"
-                        className="editor-block-icon-btn"
-                        onClick={(event) => {
-                            event.stopPropagation();
-                            onInsertAfter(index);
-                        }}
-                        title="Insert block after this"
-                    >
-                        <PlusIcon />
-                    </button>
-                    <button
-                        type="button"
-                        className="editor-block-icon-btn"
-                        onClick={(event) => {
-                            event.stopPropagation();
-                            onDuplicateBlock(block.id);
-                        }}
-                        title="Duplicate block"
-                    >
-                        <DuplicateIcon />
-                    </button>
-                    <button
-                        type="button"
-                        className="editor-block-icon-btn danger"
-                        onClick={(event) => {
-                            event.stopPropagation();
-                            onDeleteBlock(block.id);
-                        }}
-                        title="Delete block"
-                    >
-                        <TrashIcon />
-                    </button>
-                </div>
+                <button
+                    type="button"
+                    className="editor-block-icon-btn danger"
+                    onClick={(event) => {
+                        event.stopPropagation();
+                        onDeleteBlock(block.id);
+                    }}
+                    title="Delete block"
+                >
+                    <TrashIcon />
+                </button>
             </div>
 
             {block.type === 'image' || block.type === 'video' ? (
